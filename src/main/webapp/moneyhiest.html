@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix - Daredevil</title>
+  <link rel="stylesheet" href="netflixpage.css">
+</head>
+<div>
+  <header>
+    <div class="logo">NETFLIX</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="#">Series</a>
+      <a href="#">Movies</a>
+      <a href="#">New & Popular</a>
+    </nav>
+  </header>
+  <div class="backgroundimg" >
+  <img src="moneyheistbg.jpg" />
+
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content" >
+      <h1>Money Heist</h1>
+      <p>
+        "A criminal mastermind who goes by 'The Professor' plans the biggest heist in history.",
+
+      </p>
+      <button class="play-btn">▶ Watch Now</button>
+      <p class="duration">Duration: 59 min</p>
+    </div>
+  </section>
+</div>
+
+  <section class="episodes">
+    <h2>Episodes</h2>
+    <div class="episode-list">
+     
+      <div class="episode-card">
+        <img src="moneyheist ep1.jpg" alt="Episode 1">
+        <div class="ep-info">
+          <h3>Episode 1: The Heist Begins</h3>
+          <p>Duration: 48 min</p>
+          <button class="play-icon">▶</button>
+        </div>
+      </div>
+
+      <div class="episode-card">
+        <img src="ep2moneyheist.webp" alt="Episode 2">
+        <div class="ep-info">
+          <h3>Episode 2: Hostage Crisis</h3>
+          <p>Duration: 50 min</p>
+          <button class="play-icon">▶</button>
+        </div>
+      </div>
+
+      <div class="episode-card">
+        <img src="moneyheist ep3.webp" alt="Episode 3">
+        <div class="ep-info">
+          <h3>Episode 3: Betrayal</h3>
+          <p>Duration: 52 min</p>
+          <button class="play-icon">▶</button>
+        </div>
+      </div>
+
+      <div class="episode-card">
+        <img src="moneyheist ep4.webp" alt="Episode 4">
+        <div class="ep-info">
+          <h3>Episode 4: Escape Plan</h3>
+          <p>Duration: 49 min</p>
+          <button class="play-icon">▶</button>
+        </div>
+      </div>
+
+      
+
+    </div>
+  </section>
+
+  <section class="rating">
+    <h2>Rate this Movie</h2>
+    <div class="stars">
+      <span class="star" data-value="1">★</span>
+      <span class="star" data-value="2">★</span>
+      <span class="star" data-value="3">★</span>
+      <span class="star" data-value="4">★</span>
+      <span class="star" data-value="5">★</span>
+    </div>
+    <p id="rating-text">Click stars to rate.</p>
+  </section>
+
+  <section class="comments">
+    <h2>Comments</h2>
+    <textarea id="commentInput" placeholder="Write a comment..."></textarea>
+    <button id="submitComment">Post Comment</button>
+    <ul id="commentList"></ul>
+  </section>
+
+  <script src="netflixpage.js"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+ .episode-card  {
+      display: flex; 
+      gap: 20px; 
+      height: 100px;
+      width:150px;
+      border-radius: 200px;
+ }
+
+body {
+  background-color: #141414;
+  color: white;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(0, 0, 0, 0.7);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.logo {
+  color: #e50914;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+nav a {
+  margin-left: 20px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.hero {
+  height: 90vh;
+  background-image: url('https://wallpapercave.com/wp/wp1935825.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 80px;
+}
+
+.overlay {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%; width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+   background-image: 'moneyheist ep1.jpg';
+}
+
+.hero-content p {
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.play-btn {
+  background-color: #e50914;
+  border: none;
+  padding: 10px 20px;
+  font-size: 18px;
+  cursor: pointer;
+  color: white;
+  border-radius: 5px;
+}
+
+.duration {
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+.episodes {
+  padding: 40px 80px;
+}
+
+.episodes h2 {
+  margin-bottom: 15px;
+  color: #e50914;
+}
+
+.episodes ul {
+  list-style: none;
+}
+
+.episodes li {
+  padding: 10px 0;
+  border-bottom: 1px solid #333;
+}
+
+.rating {
+  padding: 40px 80px;
+  text-align: center;
+}
+
+.stars {
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.star {
+  color: gray;
+}
+
+.star.active {
+  color: gold;
+}
+
+.comments {
+  padding: 40px 80px;
+}
+
+.comments textarea {
+  width: 100%;
+  height: 100px;
+  padding: 10px;
+  font-size: 16px;
+  margin-bottom: 60px;
+  border-radius: 5px;
+  border: none;
+  margin-top: 10px;
+}
+
+.comments button {
+  background-color: #e50914;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+  border-radius: 5px;
+}
+
+.comments ul {
+  margin-top: 20px;
+  list-style: none;
+}
+
+.comments ul li {
+  background: #222;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+.episode-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 25px;
+}
+.episodes {
+  padding: 60px 80px;
+}
+
+.episodes h2 {
+  margin-bottom: 25px;
+  color: #e50914;
+  font-size: 28px;
+}
+
+/* Episode list container */
+.episode-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+/* Each episode card */
+.episode-card {
+  background-color: #1c1c1c;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 500px;
+  height: 160px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.episode-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 15px rgba(229, 9, 20, 0.4);
+}
+
+/* Episode image */
+.episode-card img {
+  width: 200px;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Episode info */
+.ep-info {
+  padding: 15px;
+}
+
+.ep-info h3 {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.ep-info p {
+  font-size: 14px;
+  color: #ccc;
+  margin-bottom: 10px;
+}
+
+.play-icon {
+  background-color: #e50914;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 5px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.play-icon:hover {
+  background-color: #b00610;
+}
+
+.backgroundimg {
+  width: 100%;
+  height: 100vh;
+  background-image: url('moneyheist bg.avif');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+h2{
+  color: #e50914;
+  margin-top: 50px;
+ 
+
+}

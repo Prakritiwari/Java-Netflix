@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix - Series Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #141414;
+      color: white;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(0, 0, 0, 0.7);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 10;
+    }
+
+    .logo {
+      color: #e50914;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      margin-left: 20px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .hero {
+      height: 90vh;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 80px;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%; width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+    }
+
+    .hero-content h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+
+    .play-btn {
+      background-color: #e50914;
+      border: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      color: white;
+      border-radius: 5px;
+    }
+
+    .duration {
+      margin-top: 10px;
+      opacity: 0.8;
+    }
+
+    .episodes {
+      padding: 60px 80px;
+    }
+
+    .episodes h2 {
+      margin-bottom: 25px;
+      color: #e50914;
+      font-size: 28px;
+    }
+
+    .episode-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .episode-card {
+      background-color: #1c1c1c;
+      display: flex;
+      align-items: center;
+      border-radius: 10px;
+      overflow: hidden;
+      width: 500px;
+      height: 160px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .episode-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 15px rgba(229, 9, 20, 0.4);
+    }
+
+    .episode-card img {
+      width: 200px;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ep-info {
+      padding: 15px;
+    }
+
+    .ep-info h3 {
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .ep-info p {
+      font-size: 14px;
+      color: #ccc;
+      margin-bottom: 10px;
+    }
+
+    .play-icon {
+      background-color: #e50914;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .play-icon:hover {
+      background-color: #b00610;
+    }
+
+    .rating, .comments {
+      padding: 40px 80px;
+      text-align: center;
+    }
+
+    .stars {
+      font-size: 32px;
+      cursor: pointer;
+    }
+
+    .star {
+      color: gray;
+    }
+
+    .star.active {
+      color: gold;
+    }
+
+    .comments textarea {
+      width: 100%;
+      height: 100px;
+      padding: 10px;
+      font-size: 16px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    .comments button {
+      background-color: #e50914;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      color: rgb(253, 252, 252);
+      border-radius: 5px;
+      margin-left: 30px;
+    }
+
+    .comments ul {
+      margin-top: 20px;
+      list-style: none;
+     
+    }
+
+    .comments ul li {
+      background: #222;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">NETFLIX</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Series</a>
+      <a href="#">Movies</a>
+      <a href="#">New & Popular</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1 id="series-title">Money Heist</h1>
+      <p id="series-desc">"A criminal mastermind who goes by 'The Professor' plans the biggest heist in history."</p>
+      <button class="play-btn">▶ Watch Now</button>
+      <p class="duration" id="series-duration">Duration: 59 min</p>
+    </div>
+  </section>
+
+  <section class="episodes">
+    <h2>Episodes</h2>
+    <div class="episode-list" id="episode-list"></div>
+  </section>
+
+  <section class="rating">
+    <h2>Rate this Series</h2>
+    <div class="stars">
+      <span class="star" data-value="1">★</span>
+      <span class="star" data-value="2">★</span>
+      <span class="star" data-value="3">★</span>
+      <span class="star" data-value="4">★</span>
+      <span class="star" data-value="5">★</span>
+    </div>
+    <p id="rating-text">Click stars to rate.</p>
+  </section>
+
+  <section class="comments">
+    <h2>Comments</h2>
+    <textarea id="commentInput" placeholder="Write a comment..."></textarea>
+    <button id="submitComment">Post Comment</button>
+    <ul id="commentList"></ul>
+  </section>
+
+  <script>
+    // SERIES DATA
+    const seriesData = {
+      
+      
+      "Adolescence": {
+        desc: "A heartfelt journey of teenage friendship, love, and identity in modern society.",
+        bg: "adolbg.webp",
+        duration: "45 min",
+        episodes: [
+          {title: "New Beginnings", img: "images/adolep1.jpeg", dur: "43 min"},
+          {title: "Growing Pains", img: "images/adolep2.avif", dur: "46 min"}
+        ]
+      },
+      
+    };
+
+    // SELECT SERIES HERE 👇
+    const selectedSeries = "Adolescence";  // Change this line to load a different series
+
+    // Populate data
+    const s = seriesData[selectedSeries];
+    document.querySelector(".hero").style.backgroundImage = `url('${s.bg}')`;
+    document.getElementById("series-title").textContent = selectedSeries;
+    document.getElementById("series-desc").textContent = s.desc;
+    document.getElementById("series-duration").textContent = "Duration: " + s.duration;
+
+    const list = document.getElementById("episode-list");
+    s.episodes.forEach(ep => {
+      const card = document.createElement("div");
+      card.className = "episode-card";
+      card.innerHTML = `
+        <img src="${ep.img}" alt="${ep.title}">
+        <div class="ep-info">
+          <h3>${ep.title}</h3>
+          <p>Duration: ${ep.dur}</p>
+          <button class="play-icon">▶</button>
+        </div>`;
+      list.appendChild(card);
+    });
+
+    // Rating System
+    const stars = document.querySelectorAll('.star');
+    const ratingText = document.getElementById('rating-text');
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        const val = star.getAttribute('data-value');
+        stars.forEach(s => s.classList.remove('active'));
+        for (let i = 0; i < val; i++) stars[i].classList.add('active');
+        ratingText.textContent = `You rated this ${val} / 5`;
+      });
+    });
+
+    // Comment System
+    const commentInput = document.getElementById('commentInput');
+    const submitComment = document.getElementById('submitComment');
+    const commentList = document.getElementById('commentList');
+
+    submitComment.addEventListener('click', () => {
+      const text = commentInput.value.trim();
+      if (text !== '') {
+        const li = document.createElement('li');
+        li.textContent = text;
+        commentList.appendChild(li);
+        commentInput.value = '';
+      }
+    });
+  </script>
+</body>
+</html>
